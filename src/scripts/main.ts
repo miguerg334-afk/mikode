@@ -6,14 +6,6 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 let lenis:Lenis|undefined;
 function motionSetup(){lenis?.destroy();lenis=undefined;if(!reduced.matches){lenis=new Lenis({lerp:.04,anchors:true});}}
 motionSetup();reduced.addEventListener('change',motionSetup);
-const header=document.querySelector<HTMLElement>('.site-header')!;
-const menu=document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-function closeMenu(){header.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú');}
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';header.classList.toggle('menu-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');});
-document.querySelectorAll('#navigation a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('menu-open')){closeMenu();menu.focus();}});
-document.addEventListener('click',e=>{if(!header.contains(e.target as Node))closeMenu();});
-window.matchMedia('(min-width: 901px)').addEventListener('change',closeMenu);
 // One-time paper fold. Accessible heading remains present exactly once.
 async function fold(){await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]);if(reduced.matches)return;document.querySelectorAll<HTMLElement>('[data-fold]').forEach((line,row)=>{const value=line.textContent||'';line.textContent='';Array.from(value).forEach((char,index)=>{const piece=document.createElement('span');piece.className='fold-piece';piece.textContent=char===' '?'\u00a0':char;piece.style.setProperty('--delay',`${row*.18+index*.05}s`);line.append(piece);});line.classList.add('fold-ready');});}
 fold();
@@ -39,8 +31,33 @@ setupRings();reduced.addEventListener('change',setupRings);
 window.addEventListener('mikode:rings-restored',setupRings);
 window.addEventListener('pagehide',()=>stopRings?.(),{once:true});
 
-const profileCard=document.querySelector<HTMLElement>('[data-profile-card]');
-let stopProfile:(()=>void)|undefined;
-function setupProfile(){stopProfile?.();stopProfile=profileCard?mountProfileCard(profileCard):undefined;}
-setupProfile();reduced.addEventListener('change',setupProfile);
-window.addEventListener('pagehide',()=>stopProfile?.(),{once:true});
+const form = document.querySelector<HTMLFormElement>('.inquiry-form');
+form?.addEventListener('submit', (event) => {
+ event.preventDefault();
+ const data = new FormData(form);
+ const name = String(data.get('nombre') ?? '').trim();
+ const service = String(data.get('servicio') ?? '');
+ const project = String(data.get('proyecto') ?? '').trim();
+ if (!name || !project) {
+  const field = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+   !name ? '#nombre' : '#proyecto'
+  );
+  field?.setCustomValidity('Completa este campo antes de continuar.');
+  field?.reportValidity();
+  field?.addEventListener('input', () => field.setCustomValidity(''), { once: true });
+  return;
+ }
+ const url = new URL(form.dataset.whatsapp!);
+ url.searchParams.set('text', [
+  `Hola, Mikode. Soy ${name}.`,
+  `Me interesa: ${service}.`,
+  `Mi proyecto: ${project}`,
+ ].join('\n'));
+ window.location.assign(url.toString());
+});
+
+const profileCard = document.querySelector<HTMLElement>('[data-profile-card]');
+if (profileCard) {
+ const stopProfile = mountProfileCard(profileCard);
+ window.addEventListener('pagehide', () => stopProfile?.(), { once: true });
+}

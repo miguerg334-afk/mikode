@@ -1,5 +1,6 @@
 ---
 import '../styles/profile-card.css';
+const { contactHref } = Astro.props;
 const url='https://wa.me/573153728743?text='+encodeURIComponent('Hola, Mikode. Me interesa un asistente de WhatsApp para mi negocio.');
 ---
 <div class="assistant-card-column">
@@ -13,7 +14,7 @@ const url='https://wa.me/573153728743?text='+encodeURIComponent('Hola, Mikode. M
    <div class="profile-card__info"><h3 class="profile-card__name" id="assistant-card-name">Tu asistente Mikode</h3><p class="profile-card__title">Conversaciones que avanzan.</p></div>
    <span class="profile-card__tile-rim" aria-hidden="true"></span>
   </div>
-  <div class="profile-card__footer"><div class="profile-card__meta"><span class="profile-card__handle">Mikode</span><span class="profile-card__status">Automatización a medida</span></div><a class="profile-card__contact" href={url} target="_blank" rel="noopener noreferrer" aria-label="Hablemos de tu asistente por WhatsApp">Hablemos</a></div>
+  <div class="profile-card__footer"><div class="profile-card__meta"><span class="profile-card__handle">Mikode</span><span class="profile-card__status">Automatización a medida</span></div><a class="profile-card__contact" href={contactHref ?? url} target={contactHref ? undefined : "_blank"} rel={contactHref ? undefined : "noopener noreferrer"} aria-label={contactHref ? "Ir al formulario de contacto" : "Hablemos de tu asistente por WhatsApp"}>Hablemos</a></div>
   <span class="profile-card__glare" aria-hidden="true"></span><span class="profile-card__shade" aria-hidden="true"></span><span class="profile-card__rim" aria-hidden="true"></span>
  </div>
 </article>
