@@ -186,6 +186,12 @@ h1{color:#a5beff;text-shadow:0 3px 35px #080d2070}
 
 .footer-inner nav a:hover { color: var(--mint); }
 
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .footer-contact {
   display: inline-flex;
   align-items: center;
