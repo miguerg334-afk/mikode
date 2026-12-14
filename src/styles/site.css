@@ -195,16 +195,17 @@ h1{color:#a5beff;text-shadow:0 3px 35px #080d2070}
 .footer-contact {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.6rem 0.95rem;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
   border: 1px solid #40516e;
   border-radius: 999px;
-  color: var(--mint);
-  font-size: 0.85rem;
-  font-weight: 750;
+  color: #f4f7ff;
 }
 
-.footer-contact:hover { background: #13233a; }
+.footer-contact svg { width: 23px; height: 23px; }
+.footer-contact:last-child { color: #25d366; }
+.footer-contact:hover { background: #13233a; border-color: currentColor; }
 
 @media (max-width: 600px) {
   .footer-inner nav {
