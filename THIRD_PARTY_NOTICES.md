@@ -20,3 +20,5 @@ Gradient ASCII, de React Bits / David Haz (2026), adaptado a JavaScript de naveg
 Magic Rings, React Bits / David Haz (2026), adaptado a Astro conservando shaders, renderizado WebGL2 y licencia. Fuente: https://reactbits.dev/c/backgrounds/magic-rings . Gradient ASCII ya no forma parte de la página.
 
 Profile Card, React Bits / David Haz (2026), adaptado a Astro con CSS holográfico y física de inclinación originales. Fuente: https://reactbits.dev/c/components/profile-card . No se solicitan sensores del dispositivo. La nueva imagen del robot es una ilustración generada para Mikode.
+
+Color Bends, de React Bits / David Haz, adaptado a Astro con el shader original y WebGL. Fuente: https://reactbits.dev/c/backgrounds/color-bends . Código de referencia y licencia conservados en vendor/.
