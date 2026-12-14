@@ -21,10 +21,11 @@ const whatsapp = 'https://wa.me/573153728743';
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header landing-header">
   <Brand/>
-  <div class="service-nav" role="navigation" aria-label="Servicios">
+  <nav class="service-nav" aria-label="Servicios">
     <a href="#webs">Páginas web</a>
     <a href="#automatizaciones">Automatización e IA</a>
-  </div>
+  </nav>
+  <a class="header-cta" href="#contacto">Contacto</a>
 </header>
 <main id="contenido">
 <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -102,5 +103,10 @@ const whatsapp = 'https://wa.me/573153728743';
   </div>
 </section>
 </main>
+<footer class="site-footer">
+  <Brand footer />
+  <p>Desarrollo web, automatización e IA.</p>
+  <a href={whatsapp}>Escríbenos por WhatsApp</a>
+</footer>
 <script src="../scripts/main.ts"></script>
 </body></html>

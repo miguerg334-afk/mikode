@@ -100,30 +100,118 @@ h1{color:#a5beff;text-shadow:0 3px 35px #080d2070}
   .inquiry > .assistant-card-column::before { inset: -32px -18px; transform: none; }
 }
 
+.site-header.landing-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-content: normal;
+  width: min(1192px, calc(100% - 48px));
+  padding-inline: 23px;
+}
+
 .landing-header .service-nav {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.25rem 1.25rem;
-  font-size: clamp(0.71rem, 1.6vw, 0.9rem);
-  font-weight: 750;
+  position: static;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.service-nav a {
-  padding-block: 0.35rem;
+.landing-header .service-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
 }
 
-.service-nav a:hover {
-  color: var(--blue);
+.landing-header .header-cta {
+  display: block;
+  justify-self: end;
+  margin: 0;
 }
+
+.service-section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.service-copy h2 {
+  font-size: clamp(2.3rem, 4.7vw, 4.6rem);
+}
+
+.service-copy > p {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+}
+
+.webs .project-list {
+  gap: 0.85rem;
+}
+
+.webs .project {
+  padding: clamp(0.6rem, 1.2vw, 1rem);
+}
+
+.webs .project img {
+  width: clamp(74px, 10vw, 155px);
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+.webs .project strong { font-size: clamp(0.95rem, 1.45vw, 1.2rem); }
+.webs .project small { font-size: clamp(0.75rem, 1.1vw, 0.9rem); }
 
 .automation .video-column {
-  margin-inline: 0;
+  display: block;
+  width: min(100%, clamp(300px, 35vw, 430px));
+  margin: 0;
 }
 
-@media (max-width: 600px) {
-  .landing-header .brand { width: clamp(84px, 25vw, 139px); }
-  .landing-header .service-nav { column-gap: 0.65rem; }
-  .automation .video-column { gap: 0.75rem; }
-  .automation .video-frame { width: min(55%, 180px); }
+.automation .video-frame { width: 100%; }
+.automation .video-note {
+  max-width: none;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.site-footer {
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+.site-footer p { display: block; }
+.site-footer a:not(.brand) { color: var(--mint); font-size: 0.9rem; }
+.site-footer a:not(.brand):hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .site-header.landing-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: calc(100% - 24px);
+    height: auto;
+    padding: 8px 14px 0;
+  }
+
+  .landing-header .brand { width: min(125px, 100%); }
+  .landing-header .service-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    gap: 1.15rem;
+    font-size: 0.78rem;
+  }
+
+  .landing-header .header-cta { padding: 8px 13px; }
+  .service-section { display: block; }
+  .webs .work-sample {
+    margin-top: 2rem;
+    padding: 1.5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .automation .video-column { margin: 2rem auto 0; }
+  html { scroll-padding-top: 124px; }
 }
