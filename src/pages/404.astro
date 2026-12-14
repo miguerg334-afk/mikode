@@ -1,0 +1,54 @@
+---
+import Brand from '../components/Brand.astro';
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <meta name="theme-color" content="#080d20"/>
+  <link rel="icon" href="/assets/favicon.png"/>
+  <title>Página no encontrada | Mikode</title>
+</head>
+<body>
+  <main class="lost">
+    <div class="lost-copy">
+      <Brand/>
+      <p class="lost-code" aria-hidden="true">404</p>
+      <h1>Esta página se salió de ruta.</h1>
+      <p>Puede que haya cambiado de dirección. Volvamos al inicio o cuéntanos qué estabas buscando.</p>
+      <div class="lost-actions">
+        <a class="button primary" href="/">Volver al inicio</a>
+        <a class="button" href="/#contacto">Contactar</a>
+      </div>
+    </div>
+    <img src="/assets/robot-hero.webp" alt="" width="1196" height="1344"/>
+  </main>
+</body>
+</html>
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(1.5rem, 7vw, 6rem);
+    min-height: 100svh;
+    padding: clamp(2rem, 7vw, 6rem);
+    color: #f0f5ff;
+    background: radial-gradient(ellipse at 78% 48%, #182f70, #080d20 66%);
+  }
+  .lost-copy { max-width: 39rem; justify-self: end; width: 100%; }
+  .lost-code { margin: 2rem 0 0; font-size: clamp(4rem, 14vw, 11rem); line-height: 0.9; color: #9bb8ff; font-weight: 800; letter-spacing: -0.08em; }
+  .lost h1 { position: static; width: auto; z-index: auto; margin-top: 1rem; color: inherit; text-align: left; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.06; }
+  .lost-copy > p:not(.lost-code) { max-width: 42ch; color: #bbc9e4; line-height: 1.65; }
+  .lost img { width: min(100%, 390px); height: auto; justify-self: center; }
+  .lost-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .lost-actions a:last-child { border: 1px solid #53698f; }
+  @media (max-width: 700px) {
+    .lost { grid-template-columns: 1fr; }
+    .lost-copy { justify-self: start; }
+    .lost img { max-width: 210px; }
+  }
+</style>
