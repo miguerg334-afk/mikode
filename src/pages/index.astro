@@ -2,6 +2,11 @@
 import Brand from '../components/Brand.astro';
 import ProfileCard from '../components/ProfileCard.astro';
 import '../styles/site.css';
+const projects = [
+  { name: 'Colegio Santa Gema', description: 'Sitio institucional y oferta educativa', image: 'santa-gema.webp', url: 'https://colegiosantagema.edu.ve/' },
+  { name: 'Luis Connecting You', description: 'Marca personal para asesoría inmobiliaria', image: 'luis.webp', url: 'https://luisconnectingyou.com/' },
+  { name: 'APEX Night Drive', description: 'Experiencia interactiva en 3D', image: 'apex.webp', url: 'https://apex-night-drive.pages.dev/' },
+];
 const whatsapp = 'https://wa.me/573153728743';
 ---
 <!doctype html>
@@ -14,7 +19,13 @@ const whatsapp = 'https://wa.me/573153728743';
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="site-header landing-header"><Brand/></header>
+<header class="site-header landing-header">
+  <Brand/>
+  <div class="service-nav" role="navigation" aria-label="Servicios">
+    <a href="#webs">Páginas web</a>
+    <a href="#automatizaciones">Automatización e IA</a>
+  </div>
+</header>
 <main id="contenido">
 <section class="hero" id="inicio" aria-labelledby="hero-title">
 <div class="hero-rings" aria-hidden="true"><canvas class="hero-rings-canvas" data-magic-rings></canvas></div>
@@ -23,6 +34,48 @@ const whatsapp = 'https://wa.me/573153728743';
 <img class="hero-robot" src="/assets/robot-hero.webp" width="1196" height="1344" alt="El robot de Mikode saluda y presenta tu próximo proyecto digital." fetchpriority="high"/>
 <div class="hero-bottom"><p>Tu negocio, mejor conectado.<br/>Tu trabajo, más simple.</p><div><p>Webs que presentan lo que haces.<br/>Automatizaciones que te quitan tareas.</p><a class="button primary" href="#contacto">Cuéntanos tu idea</a></div></div>
 </section>
+<section class="service-section webs" id="webs" aria-labelledby="webs-title">
+  <div class="service-copy">
+    <span class="eyebrow">PÁGINAS WEB</span>
+    <h2 id="webs-title">Una web que ayude a tus clientes a <em>dar el siguiente paso.</em></h2>
+    <p>Diseñamos y desarrollamos páginas para presentar tus servicios, mostrar tu catálogo o recibir consultas. Cada sitio parte de cómo funciona tu negocio y de lo que tus clientes necesitan encontrar.</p>
+    <a class="text-link" href="#formulario">Hablemos de tu web</a>
+  </div>
+  <div class="work-sample">
+    <div class="sample-heading"><h3>Proyectos realizados</h3></div>
+    <div class="project-list">
+      {projects.map(project => (
+        <a class="project" href={project.url}>
+          <img src={`/assets/${project.image}`} width="85" height="64" alt="" loading="lazy" />
+          <span><strong>{project.name}</strong><small>{project.description}</small></span>
+          <span class="visit" aria-hidden="true">Ver sitio ↗</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="automation-wrap" id="automatizaciones" aria-labelledby="automation-title">
+  <div class="service-section automation">
+    <div class="service-copy">
+      <span class="eyebrow">AUTOMATIZACIÓN E IA</span>
+      <h2 id="automation-title">Menos tareas repetidas. <em>Más tiempo para tus clientes.</em></h2>
+      <p>Conectamos WhatsApp, tu CRM y las herramientas que ya usas. Un chatbot puede responder preguntas frecuentes, tomar datos de pedidos y pasar al equipo las conversaciones que requieren atención humana.</p>
+      <a class="button mint" href="#formulario">Cuéntanos qué quieres automatizar</a>
+    </div>
+    <figure class="video-column">
+      <div class="video-frame">
+        <video controls playsinline preload="none" poster="/video/chatbots-portada.jpg" aria-label="Cómo un chatbot ayuda a organizar pedidos y pagos por WhatsApp">
+          <source src="/video/chatbots-whatsapp.mp4" type="video/mp4" />
+          <track kind="captions" src="/video/chatbots-es.vtt" srclang="es" label="Español" />
+          <a href="/video/chatbots-whatsapp.mp4">Ver video sobre chatbots</a>
+        </video>
+      </div>
+      <figcaption class="video-note">Chatbots para WhatsApp<br/><span>Cómo organizar pedidos y pagos</span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="inquiry" id="contacto" aria-labelledby="contact-title">
   <ProfileCard contactHref="#formulario" />
   <div class="inquiry-content">

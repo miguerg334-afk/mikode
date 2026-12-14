@@ -99,3 +99,31 @@ h1{color:#a5beff;text-shadow:0 3px 35px #080d2070}
 @media (max-width: 700px) {
   .inquiry > .assistant-card-column::before { inset: -32px -18px; transform: none; }
 }
+
+.landing-header .service-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1.25rem;
+  font-size: clamp(0.71rem, 1.6vw, 0.9rem);
+  font-weight: 750;
+}
+
+.service-nav a {
+  padding-block: 0.35rem;
+}
+
+.service-nav a:hover {
+  color: var(--blue);
+}
+
+.automation .video-column {
+  margin-inline: 0;
+}
+
+@media (max-width: 600px) {
+  .landing-header .brand { width: clamp(84px, 25vw, 139px); }
+  .landing-header .service-nav { column-gap: 0.65rem; }
+  .automation .video-column { gap: 0.75rem; }
+  .automation .video-frame { width: min(55%, 180px); }
+}
