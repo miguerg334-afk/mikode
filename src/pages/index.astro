@@ -104,9 +104,14 @@ const whatsapp = 'https://wa.me/573153728743';
 </section>
 </main>
 <footer class="site-footer">
-  <Brand footer />
-  <p>Desarrollo web, automatización e IA.</p>
-  <a href={whatsapp}>Escríbenos por WhatsApp</a>
+  <div class="footer-inner">
+    <Brand footer />
+    <nav aria-label="Enlaces del pie de página">
+      <a href="#webs">Páginas web</a>
+      <a href="#automatizaciones">Automatización e IA</a>
+    </nav>
+    <a class="footer-contact" href={whatsapp}>WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
 </footer>
 <script src="../scripts/main.ts"></script>
 </body></html>
